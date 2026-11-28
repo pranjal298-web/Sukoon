@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sukoon | Mental Wellness & Mindfulness Sanctuary</title>
+  <meta name="description" content="A gentle, calming mental wellness sanctuary featuring self-assessment checks, mood logging, 4-7-8 breathing, soundscapes, and empathetic companionship.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F4F7F5',
+              100: '#E8EFEA',
+              200: '#C7D9CD',
+              300: '#9FBFAF',
+              400: '#6E9A86',
+              500: '#3A6B5C', /* Main Brand Sage */
+              600: '#2F574A',
+              700: '#25443A',
+              800: '#1C332B',
+              900: '#12221D',
+            },
+            warmbg: '#F6F8F5',
+            sand: '#EDE7DE',
+            softrose: '#F0DFDF',
+            calmblue: '#DFE8F0',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-warmbg text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- STICKY TOP CRISIS HELPLINE BANNER -->
+  <aside id="crisis-banner" class="sticky top-0 z-50 bg-gradient-to-r from-sage-700 via-sage-600 to-sage-700 text-white shadow-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-2 sm:px-6 flex flex-wrap items-center justify-between text-xs sm:text-sm gap-2">
+      <div class="flex items-center space-x-2 font-medium">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-400 text-slate-900 text-[11px] font-bold">24/7</span>
+        <span class="hidden md:inline font-semibold tracking-wide">Crisis Support (India):</span>
+        <span class="flex items-center gap-1.5">
+          <span class="opacity-80">Tele-MANAS:</span>
+          <a href="tel:14416" class="underline font-bold hover:text-emerald-200 transition-colors">14416</a>
+        </span>
+        <span class="opacity-50">|</span>
+        <span class="flex items-center gap-1.5">
+          <span class="opacity-80">Kiran:</span>
+          <a href="tel:18005990019" class="underline font-bold hover:text-emerald-200 transition-colors">1800-599-0019</a>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <span class="hidden lg:inline text-xs text-sage-100 opacity-90">Free, confidential & available round-the-clock</span>
+        <button id="toggle-disclaimer-modal" class="px-2.5 py-1 text-xs bg-white/15 hover:bg-white/25 rounded-full border border-white/20 transition-all font-medium flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Medical Disclaimer
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MEDICAL DISCLAIMER NOTIFICATION STRIP -->
+  <div class="bg-amber-50/90 border-b border-amber-200/60 px-4 py-1.5 text-xs text-amber-900 text-center flex items-center justify-center gap-2">
+    <span>🌿 <strong>Self-Awareness Notice:</strong> Sukoon provides wellness reflections, mindfulness exercises, and tracking. It is not a clinical diagnostic tool or substitute for professional medical advice.</span>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="bg-white/70 backdrop-blur-md border-b border-sage-100 sticky top-10 sm:top-9 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-md shadow-sage-500/20">
+          <svg class="w-6 h-6 transform -rotate-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-serif font-bold text-sage-900 tracking-tight leading-tight flex items-center gap-2">
+            Sukoon <span class="text-xs font-sans font-medium px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">सकून</span>
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">Tranquil Mental Wellness Sanctuary</p>
+        </div>
+      </div>
+
+      <!-- Quick Action / Date Badge -->
+      <div class="hidden sm:flex items-center space-x-4">
+        <div id="live-time-badge" class="text-xs font-medium text-sage-700 bg-sage-50/80 px-3 py-1.5 rounded-full border border-sage-200/60 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="current-date-str">Peaceful Day</span>
+        </div>
+        <button id="quick-breathe-btn" class="text-xs bg-sage-500 hover:bg-sage-600 text-white font-medium px-3.5 py-1.5 rounded-full transition-all shadow-sm flex items-center gap-1.5 hover:scale-105 active:scale-95">
+          <span>🌬️</span> Quick 1-Min Pause
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar border-t border-sage-100/80">
+      <div class="flex space-x-1 sm:space-x-3 py-2 min-w-max">
+        <button data-tab="wellness" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+          <span>📋</span> Wellness Check
+        </button>
+        <button data-tab="mood" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sage-800 transition-all duration-200">
+          <span>📊</span> Mood & Journal
+        </button>
+        <button data-tab="relax" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sage-800 transition-all duration-200">
+          <span>🍃</span> Relax & Ground
+        </button>
+        <button data-tab="companion" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sage-800 transition-all duration-200">
+          <span>🌸</span> AI Companion
+        </button>
+        <button data-tab="safewall" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sage-800 transition-all duration-200">
+          <span>🕯️</span> Safe Wall
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: WELLNESS CHECK                      -->
+    <!-- ========================================== -->
+    <section id="tab-wellness" class="tab-content transition-opacity duration-300">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left 2 Cols: Interactive Assessment Questionnaire -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <!-- Background aesthetic soft blob -->
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sage-100/60 blur-2xl pointer-events-none"></div>
+
+            <!-- Quiz Header -->
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full border border-sage-200">Self-Reflection</span>
+                <h2 class="text-2xl font-serif font-bold text-slate-900 mt-2">7-Question Mindful Wellness Check</h2>
+                <p class="text-sm text-slate-500 mt-1">Take a gentle pause to check in with how your mind and body have felt over the last 2 weeks.</p>
+              </div>
+              <div id="quiz-badge" class="hidden sm:block text-right">
+                <span class="text-xs text-slate-400">Step</span>
+                <p id="quiz-step-label" class="text-lg font-bold text-sage-600">1 of 7</p>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden">
+              <div id="quiz-progress-bar" class="bg-gradient-to-r from-sage-400 to-sage-600 h-2 rounded-full transition-all duration-500 w-[14.28%]"></div>
+            </div>
+
+            <!-- Quiz Screen Container (Dynamic) -->
+            <div id="quiz-container" class="min-h-[280px] flex flex-col justify-between">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Quiz Controls -->
+            <div id="quiz-nav-controls" class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+              <button id="quiz-prev-btn" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" disabled>
+                ← Previous
+              </button>
+              <span id="quiz-autosave-indicator" class="text-xs text-slate-400 italic">Answers are private & stored only in your browser</span>
+              <button id="quiz-restart-btn" class="hidden text-xs text-sage-600 hover:underline font-medium">
+                Retake Assessment
+              </button>
+            </div>
+
+            <!-- Quiz Results Container (Hidden until complete) -->
+            <div id="quiz-results" class="hidden space-y-6 pt-2">
+              <div class="text-center py-4">
+                <div id="score-ring-badge" class="w-24 h-24 mx-auto rounded-full bg-sage-100 border-4 border-sage-500 flex flex-col items-center justify-center text-sage-800 shadow-inner">
+                  <span id="result-score" class="text-3xl font-bold font-serif leading-none">0</span>
+                  <span class="text-[10px] uppercase font-bold tracking-wider text-sage-600 mt-1">Out of 21</span>
+                </div>
+                <h3 id="result-tier-title" class="text-xl font-bold text-slate-900 mt-3 font-serif">Mild Stress Response</h3>
+                <p id="result-tier-desc" class="text-sm text-slate-600 max-w-lg mx-auto mt-2 leading-relaxed">
+                  Your responses indicate you're managing regular day-to-day tension with resilience, though intentional rest will keep your cup full.
+                </p>
+              </div>
+
+              <!-- Breakdown Category Pills -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div class="p-3 bg-white/60 rounded-2xl border border-sage-100 shadow-sm">
+                  <span class="text-xs text-slate-500 block">Stress Level</span>
+                  <span id="cat-stress-score" class="text-sm font-bold text-sage-700">Normal</span>
+                </div>
+                <div class="p-3 bg-white/60 rounded-2xl border border-sage-100 shadow-sm">
+                  <span class="text-xs text-slate-500 block">Anxiety Ease</span>
+                  <span id="cat-anxiety-score" class="text-sm font-bold text-sage-700">Balanced</span>
+                </div>
+                <div class="p-3 bg-white/60 rounded-2xl border border-sage-100 shadow-sm">
+                  <span class="text-xs text-slate-500 block">Mood & Vitality</span>
+                  <span id="cat-mood-score" class="text-sm font-bold text-sage-700">Steady</span>
+                </div>
+                <div class="p-3 bg-white/60 rounded-2xl border border-sage-100 shadow-sm">
+                  <span class="text-xs text-slate-500 block">Sleep Rest</span>
+                  <span id="cat-sleep-score" class="text-sm font-bold text-sage-700">Restorative</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button id="print-report-btn" class="px-5 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white font-medium text-sm transition-all shadow-md flex items-center gap-2 hover:scale-105 active:scale-95">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                  Download / Print Report
+                </button>
+                <button id="retake-assessment-btn" class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm transition-all border border-slate-200">
+                  Retake Check
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personalized 7-Day Self-Care Plan (Generated automatically after test) -->
+          <div id="self-care-plan-section" class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
+                  <span>📅</span> Personalized 7-Day Self-Care Plan
+                </h3>
+                <p class="text-xs text-slate-500">Custom micro-habits tailored to nourish your mental resilience this week.</p>
+              </div>
+              <span id="plan-status-tag" class="text-xs px-3 py-1 rounded-full bg-sage-100 text-sage-800 font-medium">Auto-Generated</span>
+            </div>
+
+            <div id="plan-days-container" class="space-y-3 mt-4">
+              <!-- Dynamically populated 7-day items with interactive checkboxes -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 1 Col: Affirmation Flip Card & Mindful Quick Resources -->
+        <div class="space-y-6">
+          
+          <!-- Daily Affirmation Flip Card -->
+          <div class="glass-card rounded-3xl p-6 text-center">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage-600">Daily Wisdom</span>
+              <button id="shuffle-affirmation-btn" title="Get a new affirmation" class="p-1.5 rounded-full hover:bg-sage-100 text-sage-600 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              </button>
+            </div>
+
+            <!-- Flip Card Container -->
+            <div class="flip-card cursor-pointer my-3" id="affirmation-card" tabindex="0" role="button" aria-label="Tap to flip affirmation card">
+              <div class="flip-card-inner rounded-2xl" id="affirmation-inner">
+                <!-- Front Side -->
+                <div class="flip-card-front p-6 rounded-2xl bg-gradient-to-br from-sage-50 to-sage-100 border border-sage-200/80 flex flex-col items-center justify-center shadow-sm">
+                  <span class="text-3xl mb-3">🌸</span>
+                  <p id="affirmation-text" class="font-serif italic text-base sm:text-lg text-sage-900 leading-relaxed font-medium">
+                    "I give myself permission to slow down, breathe deeply, and take things one mindful breath at a time."
+                  </p>
+                  <span class="mt-4 text-[11px] text-sage-600 font-medium tracking-wide">✦ Tap to reveal mindful reflection ✦</span>
+                </div>
+                <!-- Back Side -->
+                <div class="flip-card-back p-6 rounded-2xl bg-gradient-to-br from-sage-600 to-sage-800 text-white flex flex-col items-center justify-center shadow-md">
+                  <span class="text-2xl mb-2">🌿</span>
+                  <h4 class="font-serif font-bold text-sm text-emerald-200 mb-1">Affirmation Reflection</h4>
+                  <p id="affirmation-reflection" class="text-xs sm:text-sm text-sage-100 leading-relaxed text-center">
+                    Notice where your shoulders are right now. Drop them down. Unclench your jaw. You do not need to carry the world all at once.
+                  </p>
+                  <span class="mt-4 text-[11px] text-emerald-300 font-medium">✦ Tap to flip back ✦</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">New affirmations refresh daily or tap the shuffle button.</p>
+          </div>
+
+          <!-- Calming Reminders & Safe Grounding Box -->
+          <div class="glass-card rounded-3xl p-6 bg-gradient-to-br from-white/90 to-sage-50/50">
+            <h4 class="font-serif font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+              <span>🕊️</span> Gentle Anchor Reminders
+            </h4>
+            <ul class="text-xs space-y-2.5 text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="text-sage-500 font-bold">•</span>
+                <span>Feelings are visitors; they arrive, peak, and inevitably pass on.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sage-500 font-bold">•</span>
+                <span>You don't need to fix everything today. Resting is also productive.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sage-500 font-bold">•</span>
+                <span>If your thoughts are racing, name 3 things you can see around you right now.</span>
+              </li>
+            </ul>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Need immediate voice?</span>
+              <a href="tel:14416" class="text-xs font-bold text-sage-600 hover:text-sage-800 underline">Call 14416</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: MOOD & JOURNAL                      -->
+    <!-- ========================================== -->
+    <section id="tab-mood" class="tab-content hidden transition-opacity duration-300">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Mood Logger & Analytics Graph (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Mood Logger Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-2xl font-serif font-bold text-slate-900">How is your heart feeling today?</h2>
+              <span class="text-xs text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full font-medium border border-sage-200">Daily Mood Log</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-6">Choose the emoji that resonates with your current emotional state.</p>
+
+            <!-- 1-5 Emoji Scale -->
+            <div class="grid grid-cols-5 gap-2 sm:gap-4 mb-6">
+              <button type="button" data-mood="1" class="mood-choice-btn flex flex-col items-center p-3 sm:p-4 rounded-2xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/50 transition-all group">
+                <span class="text-3xl sm:text-4xl transform group-hover:scale-125 transition-transform duration-200">😢</span>
+                <span class="text-xs font-semibold text-slate-600 mt-2">Awful</span>
+                <span class="text-[10px] text-slate-400">1/5</span>
+              </button>
+              <button type="button" data-mood="2" class="mood-choice-btn flex flex-col items-center p-3 sm:p-4 rounded-2xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/50 transition-all group">
+                <span class="text-3xl sm:text-4xl transform group-hover:scale-125 transition-transform duration-200">🙁</span>
+                <span class="text-xs font-semibold text-slate-600 mt-2">Low</span>
+                <span class="text-[10px] text-slate-400">2/5</span>
+              </button>
+              <button type="button" data-mood="3" class="mood-choice-btn flex flex-col items-center p-3 sm:p-4 rounded-2xl border border-slate-200 hover:border-yellow-300 hover:bg-yellow-50/50 transition-all group">
+                <span class="text-3xl sm:text-4xl transform group-hover:scale-125 transition-transform duration-200">😐</span>
+                <span class="text-xs font-semibold text-slate-600 mt-2">Okay</span>
+                <span class="text-[10px] text-slate-400">3/5</span>
+              </button>
+              <button type="button" data-mood="4" class="mood-choice-btn flex flex-col items-center p-3 sm:p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 transition-all group">
+                <span class="text-3xl sm:text-4xl transform group-hover:scale-125 transition-transform duration-200">🙂</span>
+                <span class="text-xs font-semibold text-slate-600 mt-2">Good</span>
+                <span class="text-[10px] text-slate-400">4/5</span>
+              </button>
+              <button type="button" data-mood="5" class="mood-choice-btn flex flex-col items-center p-3 sm:p-4 rounded-2xl border border-slate-200 hover:border-sage-400 hover:bg-sage-50/50 transition-all group">
+                <span class="text-3xl sm:text-4xl transform group-hover:scale-125 transition-transform duration-200">✨</span>
+                <span class="text-xs font-semibold text-slate-600 mt-2">Peaceful</span>
+                <span class="text-[10px] text-slate-400">5/5</span>
+              </button>
+            </div>
+
+            <!-- Trigger Tags Selection -->
+            <div class="mb-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">What influenced this feeling?</label>
+              <div id="trigger-tags-container" class="flex flex-wrap gap-2">
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Work">💼 Work</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Sleep">🌙 Sleep</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Relationships">🤝 Relationships</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Overthinking">💭 Overthinking</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Health">🍏 Health</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Finances">💰 Finances</button>
+                <button type="button" class="trigger-tag px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 text-slate-600 hover:border-sage-400 transition-colors" data-tag="Solitude">🧘 Solitude</button>
+              </div>
+            </div>
+
+            <!-- Optional Short Note & Save Button -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="mood-quick-note" type="text" placeholder="Add an optional micro-note (e.g., gentle morning tea)..." class="flex-grow px-4 py-2.5 rounded-2xl bg-white/80 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage-400/50">
+              <button id="save-mood-btn" class="px-5 py-2.5 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-medium text-sm transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5">
+                <span>✓</span> Log Mood
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart.js Mood Line Trend Graph -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
+                  <span>📈</span> Mood Trajectory
+                </h3>
+                <p class="text-xs text-slate-500">Your emotional rhythm over recent entries</p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button id="clear-mood-history-btn" class="text-[11px] text-slate-400 hover:text-rose-500 transition-colors">Clear Data</button>
+              </div>
+            </div>
+
+            <div class="relative h-64 w-full">
+              <canvas id="moodChart"></canvas>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mt-3 pt-3 border-t border-slate-100">
+              <span>😢 1 = Heavy / Exhausted</span>
+              <span>😐 3 = Balanced</span>
+              <span>✨ 5 = Peaceful & Light</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Digital Gratitude Journal (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col h-full">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-xl font-serif font-bold text-slate-900 flex items-center gap-2">
+                  <span>📖</span> Digital Gratitude Journal
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Anchoring your mind in small, quiet blessings.</p>
+              </div>
+              <button id="shuffle-prompt-btn" class="text-xs text-sage-600 hover:text-sage-800 bg-sage-50 hover:bg-sage-100 px-2.5 py-1 rounded-full border border-sage-200 transition-all flex items-center gap-1">
+                <span>🔄</span> New Prompt
+              </button>
+            </div>
+
+            <!-- Active Prompt Banner -->
+            <div class="bg-sage-50/80 border border-sage-200/80 rounded-2xl p-3.5 mb-4">
+              <span class="text-[10px] uppercase font-bold tracking-wider text-sage-600 block">Today's Prompt</span>
+              <p id="journal-current-prompt" class="text-xs sm:text-sm font-medium text-sage-900 mt-1 italic">
+                "What is one quiet moment from today that brought you a sense of calm?"
+              </p>
+            </div>
+
+            <!-- Journal Textarea -->
+            <div class="relative flex-grow mb-3">
+              <textarea id="journal-textarea" rows="6" placeholder="Write freely without judgment... Speak your mind or type your thoughts." class="w-full p-4 rounded-2xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-400/50 resize-none"></textarea>
+              
+              <!-- Voice-to-Text Button (Web Speech API) -->
+              <button id="speech-to-text-btn" type="button" title="Speak to Write (Voice-to-Text)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sage-100 text-slate-700 hover:text-sage-800 text-xs font-medium border border-slate-200 flex items-center gap-1.5 transition-all shadow-sm">
+                <span id="speech-icon">🎙️</span>
+                <span id="speech-btn-label">Speak to Write</span>
+              </button>
+            </div>
+
+            <!-- Speech status notification -->
+            <div id="speech-status" class="hidden text-xs text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl mb-3 border border-emerald-200 animate-pulse">
+              Listening... speak naturally. Tap mic again to stop.
+            </div>
+
+            <!-- Journal Actions -->
+            <div class="flex items-center justify-between mb-6">
+              <span id="journal-char-count" class="text-xs text-slate-400">0 characters</span>
+              <button id="save-journal-btn" class="px-5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white font-medium text-xs sm:text-sm transition-all shadow-sm flex items-center gap-1.5">
+                <span>💾</span> Save Entry
+              </button>
+            </div>
+
+            <!-- Saved Journal Entries History -->
+            <div class="border-t border-slate-100 pt-4 flex-grow">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Recent Reflections</h4>
+                <span id="journal-count-badge" class="text-xs text-sage-600 font-semibold">0 saved</span>
+              </div>
+              <div id="journal-entries-list" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                <!-- Dynamically rendered -->
+                <p class="text-xs text-slate-400 italic text-center py-4">No reflections written yet. Your sanctuary awaits your words.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: RELAX & GROUND                      -->
+    <!-- ========================================== -->
+    <section id="tab-relax" class="tab-content hidden transition-opacity duration-300">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Tool A: Animated 4-7-8 Guided Breathing Circle -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between text-center relative overflow-hidden">
+          <div class="w-full flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full border border-sage-200">Pranayama / Reset</span>
+            <span id="breathing-cycle-count" class="text-xs text-slate-500 font-medium">Cycles: 0</span>
+          </div>
+          
+          <div class="my-4">
+            <h3 class="text-2xl font-serif font-bold text-slate-900">4-7-8 Breathing</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Calms the autonomic nervous system and eases anxiety through paced breathwork.</p>
+          </div>
+
+          <!-- Animated Breathing Visualizer Sphere -->
+          <div class="relative w-64 h-64 flex items-center justify-center my-6">
+            <!-- Outer Ripple Glow Rings -->
+            <div id="breathe-outer-ring" class="absolute inset-0 rounded-full bg-sage-100/50 scale-95 transition-all duration-1000"></div>
+            <div id="breathe-mid-ring" class="absolute inset-4 rounded-full bg-sage-200/40 scale-95 transition-all duration-1000"></div>
+            
+            <!-- Core Pulsing Ball -->
+            <div id="breathe-core-ball" class="w-40 h-40 rounded-full bg-gradient-to-tr from-sage-600 to-sage-400 shadow-xl shadow-sage-500/20 flex flex-col items-center justify-center text-white z-10 transition-all duration-1000 transform scale-100">
+              <span id="breathe-action-text" class="text-lg font-serif font-bold">Ready</span>
+              <span id="breathe-timer-text" class="text-3xl font-extrabold mt-1">4</span>
+              <span id="breathe-hint-text" class="text-[10px] text-sage-100 uppercase tracking-widest mt-1">Tap Start</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-3 w-full justify-center mt-2">
+            <button id="start-breathing-btn" class="px-6 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white font-medium text-sm transition-all shadow-md flex items-center gap-2 hover:scale-105 active:scale-95">
+              <span>▶</span> Start Exercise
+            </button>
+            <button id="reset-breathing-btn" class="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-sm transition-all">
+              Reset
+            </button>
+          </div>
+
+          <div class="text-[11px] text-slate-400 mt-4 flex items-center justify-center gap-2">
+            <span>Inhale 4s</span> • <span>Hold 7s</span> • <span>Exhale 8s</span>
+          </div>
+        </div>
+
+        <!-- Tool B: Ambient Soundscape Generator (Web Audio API pink noise & deep meditation hum) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full border border-sage-200">Synthesized Audio</span>
+              <span class="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Web Audio API
+              </span>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-slate-900">Calming Soundscapes</h3>
+            <p class="text-xs text-slate-500 mt-1">100% locally synthesized in real-time. Zero network data or MP3 downloads required.</p>
+          </div>
+
+          <!-- Sound 1: Soft Rain (Pink / Filtered Noise) -->
+          <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/80 my-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                  🌧️
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-800">Soft Rain & Mist</h4>
+                  <p class="text-[11px] text-slate-400">Gentle pink noise wash</p>
+                </div>
+              </div>
+              <button id="toggle-rain-btn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-sage-100 text-slate-700 hover:text-sage-700 flex items-center justify-center transition-colors">
+                <svg id="rain-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="rain-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-[11px] text-slate-400">Volume</span>
+              <input id="rain-volume-slider" type="range" min="0" max="1" step="0.05" value="0.5" class="w-full accent-sage-500 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Sound 2: Deep Meditation Hum (Warm Sine & Chorus Binaural Drone) -->
+          <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/80 mb-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl">
+                  🧘
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-800">Deep Meditation Hum</h4>
+                  <p class="text-[11px] text-slate-400">432Hz warm theta harmonic drone</p>
+                </div>
+              </div>
+              <button id="toggle-hum-btn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-sage-100 text-slate-700 hover:text-sage-700 flex items-center justify-center transition-colors">
+                <svg id="hum-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="hum-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-[11px] text-slate-400">Volume</span>
+              <input id="hum-volume-slider" type="range" min="0" max="1" step="0.05" value="0.5" class="w-full accent-sage-500 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 italic text-center">Put on headphones for an immersive grounding experience.</p>
+        </div>
+
+        <!-- Tool C: Interactive Bubble Wrap Pop Grid -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full border border-sage-200">Sensory Fidget</span>
+              <button id="reset-bubbles-btn" class="text-xs text-sage-600 hover:text-sage-800 underline font-medium">Reset Sheet</button>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-slate-900">Bubble Wrap Pop</h3>
+            <p class="text-xs text-slate-500 mt-1">Pop away tension. Tactile clicks with satisfying audio pops.</p>
+          </div>
+
+          <!-- Counter Bar -->
+          <div class="flex items-center justify-between my-3 px-3 py-2 bg-slate-100/80 rounded-xl text-xs">
+            <span class="text-slate-600">Popped Bubbles:</span>
+            <span id="bubbles-popped-counter" class="font-bold text-sage-700 text-sm">0 / 30</span>
+          </div>
+
+          <!-- Bubble Grid -->
+          <div id="bubble-wrap-grid" class="grid grid-cols-6 gap-2.5 my-2 p-3 bg-white/70 rounded-2xl border border-slate-200 shadow-inner">
+            <!-- 30 interactive bubbles rendered via JS -->
+          </div>
+
+          <div class="text-center mt-3">
+            <span id="bubble-encourage-msg" class="text-xs text-sage-600 font-medium italic">Click any bubble to pop it!</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: AI COMPANION (AASHA)               -->
+    <!-- ========================================== -->
+    <section id="tab-companion" class="tab-content hidden transition-opacity duration-300">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl overflow-hidden shadow-lg border border-sage-100 flex flex-col h-[640px]">
+          
+          <!-- Companion Chat Header -->
+          <div class="bg-gradient-to-r from-sage-600 via-sage-500 to-sage-600 text-white p-4 sm:p-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3.5">
+              <div class="relative">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner border border-white/30">
+                  🌸
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-sage-600 rounded-full"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-serif font-bold leading-tight flex items-center gap-2">
+                  Aasha <span class="text-xs font-sans font-normal opacity-80">(आशा • Hope)</span>
+                </h3>
+                <p class="text-xs text-sage-100">Your Empathetic, Non-judgmental Wellness Companion</p>
+              </div>
+            </div>
+            <button id="clear-chat-btn" class="text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors">
+              Clear Chat
+            </button>
+          </div>
+
+          <!-- Chat Conversation Scroll Area -->
+          <div id="chat-messages-container" class="flex-grow p-4 sm:p-6 overflow-y-auto space-y-4 bg-gradient-to-b from-warmbg/40 to-white/70">
+            <!-- Initial Greeting from Aasha -->
+            <div class="flex items-start space-x-3 chat-msg-bot">
+              <div class="w-8 h-8 rounded-full bg-sage-500 text-white flex items-center justify-center text-sm shrink-0 shadow-sm">
+                🌸
+              </div>
+              <div class="bg-white rounded-2xl rounded-tl-sm p-4 text-xs sm:text-sm text-slate-800 shadow-sm border border-slate-100 max-w-lg space-y-2">
+                <p>Hello, dear friend. I'm <strong>Aasha</strong>. Take a comfortable breath—this is a safe, quiet harbor where everything you feel is welcomed without judgment.</p>
+                <p>How are your thoughts moving today? Whether it's anxiety, feeling heavy, trouble sleeping, or just seeking clarity, I'm here to listen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Suggestions Chips -->
+          <div class="px-4 py-2 bg-white/50 border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] text-slate-400 shrink-0">Try asking:</span>
+            <button class="chat-chip text-xs bg-white hover:bg-sage-50 text-slate-700 hover:text-sage-800 px-3 py-1 rounded-full border border-slate-200 shrink-0 transition-colors" data-msg="I'm feeling very anxious right now and my chest is tight.">
+              😰 Feeling Anxious
+            </button>
+            <button class="chat-chip text-xs bg-white hover:bg-sage-50 text-slate-700 hover:text-sage-800 px-3 py-1 rounded-full border border-slate-200 shrink-0 transition-colors" data-msg="I'm totally overwhelmed with work and cannot focus.">
+              🤯 Work Overwhelm
+            </button>
+            <button class="chat-chip text-xs bg-white hover:bg-sage-50 text-slate-700 hover:text-sage-800 px-3 py-1 rounded-full border border-slate-200 shrink-0 transition-colors" data-msg="I can't sleep and my mind is racing with overthinking.">
+              🌙 Can't Sleep
+            </button>
+            <button class="chat-chip text-xs bg-white hover:bg-sage-50 text-slate-700 hover:text-sage-800 px-3 py-1 rounded-full border border-slate-200 shrink-0 transition-colors" data-msg="I feel lonely and sad today.">
+              🌧️ Feeling Sad & Lonely
+            </button>
+            <button class="chat-chip text-xs bg-white hover:bg-sage-50 text-slate-700 hover:text-sage-800 px-3 py-1 rounded-full border border-slate-200 shrink-0 transition-colors" data-msg="Can you give me a gentle affirmation?">
+              ✨ Need Encouragement
+            </button>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input id="chat-input-field" type="text" placeholder="Share what's on your mind with Aasha..." class="flex-grow px-4 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage-400/50">
+            <button id="chat-send-btn" class="w-10 h-10 rounded-full bg-sage-500 hover:bg-sage-600 text-white flex items-center justify-center shrink-0 transition-all shadow-sm">
+              <svg class="w-4 h-4 transform rotate-45 -mr-0.5 -mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: SAFE WALL                           -->
+    <!-- ========================================== -->
+    <section id="tab-safewall" class="tab-content hidden transition-opacity duration-300">
+      <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Safe Wall Intro Banner -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full border border-sage-200">Vulnerability with Kindness</span>
+              <span class="text-xs text-slate-400">• Strict Anti-Trolling Design</span>
+            </div>
+            <h2 class="text-2xl font-serif font-bold text-slate-900">The Anonymous Safe Wall</h2>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-2xl mt-1">
+              A gentle space to express what is heavy on your heart. To maintain psychological safety, <strong>no comments or arguments are possible</strong>—only warm, supportive reaction buttons from caring souls.
+            </p>
+          </div>
+          <button id="open-post-modal-btn" class="px-5 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white font-medium text-sm transition-all shadow-md shrink-0 flex items-center gap-2 hover:scale-105 active:scale-95">
+            <span>✍️</span> Share an Anonymous Thought
+          </button>
+        </div>
+
+        <!-- Safe Wall Feed Filter -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-slate-400 font-medium">Topic:</span>
+            <button class="safewall-filter active px-3 py-1 rounded-full text-xs font-semibold bg-sage-500 text-white" data-filter="all">All Thoughts</button>
+            <button class="safewall-filter px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100" data-filter="Anxiety">Anxiety</button>
+            <button class="safewall-filter px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100" data-filter="Overthinking">Overthinking</button>
+            <button class="safewall-filter px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100" data-filter="Burnout">Burnout</button>
+            <button class="safewall-filter px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100" data-filter="Hope">Hope</button>
+          </div>
+          <span id="safewall-post-count" class="text-xs text-slate-400">Loading feed...</span>
+        </div>
+
+        <!-- Feed Grid -->
+        <div id="safewall-feed" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Dynamically populated cards with positive reaction buttons -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: POST ANONYMOUS THOUGHT             -->
+  <!-- ========================================== -->
+  <div id="post-thought-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sage-100 transform transition-all">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
+          <span>🕯️</span> Leave a Thought on the Safe Wall
+        </h3>
+        <button id="close-post-modal-btn" class="p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Choose a Category</label>
+          <select id="modal-thought-tag" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage-400">
+            <option value="Anxiety">Anxiety & Worry</option>
+            <option value="Overthinking">Overthinking & Mind Racing</option>
+            <option value="Burnout">Exhaustion & Burnout</option>
+            <option value="Relationships">Loneliness & Relationships</option>
+            <option value="Hope">Quiet Hope & Gratitude</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Honest Thought</label>
+          <textarea id="modal-thought-text" rows="4" placeholder="Let it out gently. No judgment here. (Posts are completely anonymous)" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage-400 resize-none"></textarea>
+          <div class="flex justify-between items-center text-[11px] text-slate-400 mt-1">
+            <span>Kindness & empathy first</span>
+            <span id="modal-char-count">0 / 280</span>
+          </div>
+        </div>
+
+        <div class="p-3 bg-sage-50 rounded-2xl text-[11px] text-sage-800 border border-sage-200/60">
+          💡 <strong>Safe Community Rule:</strong> Others can only react with unconditional support ('Sending Hugs', 'You're Not Alone'). No comments or criticism can be made.
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="cancel-post-modal-btn" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">
+          Cancel
+        </button>
+        <button id="submit-thought-btn" class="px-5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold shadow-sm transition-all">
+          Post Anonymously
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: MEDICAL DISCLAIMER DETAILS          -->
+  <!-- ========================================== -->
+  <div id="disclaimer-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sage-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🩺</span>
+          <h3 class="text-lg font-serif font-bold text-slate-900">Medical Disclaimer & Emergency Resources</h3>
+        </div>
+        <button id="close-disclaimer-modal-btn" class="p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed max-h-96 overflow-y-auto pr-1">
+        <p><strong>1. Informational & Self-Awareness Only:</strong><br>
+        Sukoon is engineered as a personal well-being companion, mindfulness aid, and self-reflection tracker. It does <em>not</em> provide clinical diagnoses, psychiatric assessments, or medical treatment plans.</p>
+
+        <p><strong>2. Not a Replacement for Care:</strong><br>
+        If you are experiencing persistent anxiety, depressive symptoms, sleep disturbances, or emotional distress, please consult a licensed psychiatrist, clinical psychologist, or medical healthcare provider.</p>
+
+        <div class="p-3 bg-red-50 rounded-2xl border border-red-200 text-red-900 text-xs">
+          <strong>🚨 Immediate Crisis Assistance:</strong><br>
+          If you or someone you know is in immediate danger, having thoughts of self-harm, or facing an acute mental health emergency:
+          <ul class="list-disc list-inside mt-2 space-y-1 font-semibold">
+            <li>India National Helpline (Tele-MANAS): <a href="tel:14416" class="underline">14416</a> or <a href="tel:18008914416" class="underline">1800-891-4416</a> (24x7)</li>
+            <li>Kiran Mental Health Helpline: <a href="tel:18005990019" class="underline">1800-599-0019</a></li>
+            <li>Emergency Police/Medical: 112</li>
+          </ul>
+        </div>
+
+        <p class="text-xs text-slate-400">All data logged in Sukoon (moods, journal, assessment results) stays strictly inside your local browser via localStorage and is never uploaded to any remote server without your consent.</p>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="ack-disclaimer-btn" class="px-5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold shadow-sm transition-all">
+          I Understand & Acknowledge
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE REPORT WRAPPER (Styled specifically for window.print()) -->
+  <div id="print-area" class="hidden">
+    <!-- Populated during window.print() -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/60 border-t border-sage-100 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-2">
+        <span class="font-serif font-bold text-sage-900">Sukoon (सकून)</span>
+        <span>•</span>
+        <span>Dedicated to your quiet peace of mind.</span>
+      </div>
+      <div class="flex items-center space-x-4 text-[11px]">
+        <span>Crisis: Tele-MANAS (14416)</span>
+        <span>•</span>
+        <span>Kiran (1800-599-0019)</span>
+        <span>•</span>
+        <span>Client-Side & Confidential</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

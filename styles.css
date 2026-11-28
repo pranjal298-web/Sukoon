@@ -1,0 +1,335 @@
+/* ========================================================
+   SUKOON - CALMING MENTAL WELLNESS SANCTUARY STYLES
+   Colors: Soft Sage #3A6B5C, Warm Off-White #F6F8F5
+   ======================================================== */
+
+:root {
+  --primary-sage: #3A6B5C;
+  --primary-sage-light: #E8EFEA;
+  --primary-sage-dark: #25443A;
+  --warm-bg: #F6F8F5;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 10px 30px -10px rgba(58, 107, 92, 0.08);
+}
+
+body {
+  background-color: var(--warm-bg);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(58, 107, 92, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(232, 239, 234, 0.4) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 14px 35px -10px rgba(58, 107, 92, 0.12);
+}
+
+/* Navigation Tabs */
+.nav-tab {
+  position: relative;
+  color: #556961;
+}
+
+.nav-tab.active {
+  background-color: #3A6B5C;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(58, 107, 92, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7D9CD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9FBFAF;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================================
+   AFFIRMATION FLIP CARD 3D EFFECT
+   ======================================================== */
+.flip-card {
+  perspective: 1000px;
+  height: 220px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-sizing: border-box;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ========================================================
+   4-7-8 BREATHING ANIMATION
+   ======================================================== */
+#breathe-core-ball {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s ease;
+}
+
+.breathing-inhale #breathe-core-ball {
+  transform: scale(1.45);
+  box-shadow: 0 0 45px rgba(58, 107, 92, 0.5);
+}
+
+.breathing-inhale #breathe-outer-ring {
+  transform: scale(1.2);
+  background-color: rgba(58, 107, 92, 0.15);
+}
+
+.breathing-inhale #breathe-mid-ring {
+  transform: scale(1.1);
+  background-color: rgba(58, 107, 92, 0.25);
+}
+
+.breathing-hold #breathe-core-ball {
+  transform: scale(1.45);
+  box-shadow: 0 0 60px rgba(58, 107, 92, 0.7);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.breathing-exhale #breathe-core-ball {
+  transform: scale(0.85);
+  box-shadow: 0 0 15px rgba(58, 107, 92, 0.15);
+}
+
+.breathing-exhale #breathe-outer-ring,
+.breathing-exhale #breathe-mid-ring {
+  transform: scale(0.9);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(58, 107, 92, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 65px rgba(58, 107, 92, 0.8);
+  }
+}
+
+/* ========================================================
+   BUBBLE WRAP POPPER
+   ======================================================== */
+.bubble-item {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #D4E2D8 50%, #9EBCAE 100%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1),
+    0 3px 6px rgba(58, 107, 92, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+  position: relative;
+  outline: none;
+}
+
+.bubble-item:hover:not(.popped) {
+  transform: scale(1.08);
+}
+
+.bubble-item:active:not(.popped) {
+  transform: scale(0.92);
+}
+
+.bubble-item.popped {
+  background: #EAEFEA;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: scale(0.9);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.bubble-item.popped::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #3A6B5C;
+  opacity: 0.5;
+}
+
+/* ========================================================
+   TRIGGER TAGS & MOOD BUTTONS
+   ======================================================== */
+.trigger-tag.selected {
+  background-color: #3A6B5C;
+  color: #ffffff;
+  border-color: #3A6B5C;
+  box-shadow: 0 2px 6px rgba(58, 107, 92, 0.2);
+}
+
+.mood-choice-btn.selected {
+  border-color: #3A6B5C;
+  background-color: #E8EFEA;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(58, 107, 92, 0.15);
+}
+
+/* Chat bubble styles */
+.chat-msg-bot {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+.chat-msg-user {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Safe Wall Card */
+.safewall-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.safewall-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px rgba(58, 107, 92, 0.15);
+}
+
+.support-btn {
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.support-btn:hover {
+  transform: scale(1.05);
+}
+.support-btn:active {
+  transform: scale(0.95);
+}
+
+/* ========================================================
+   PRINT STYLES FOR WELLNESS REPORT (window.print())
+   ======================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    font-size: 12pt;
+  }
+
+  /* Hide navigation, banner, buttons, modals, audio players during print */
+  #crisis-banner,
+  header,
+  footer,
+  #quiz-nav-controls,
+  #print-report-btn,
+  #retake-assessment-btn,
+  .flip-card,
+  .nav-tab,
+  #toggle-disclaimer-modal,
+  #quick-breathe-btn,
+  #shuffle-affirmation-btn,
+  #post-thought-modal,
+  #disclaimer-modal {
+    display: none !important;
+  }
+
+  /* Force display of the wellness tab and result container */
+  #tab-wellness {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  #tab-mood,
+  #tab-relax,
+  #tab-companion,
+  #tab-safewall {
+    display: none !important;
+  }
+
+  #quiz-container {
+    display: none !important;
+  }
+
+  #quiz-results {
+    display: block !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 20px;
+  }
+
+  /* Print Header styling */
+  #tab-wellness::before {
+    content: "Sukoon (सकून) - Personal Mental Wellness & Self-Care Report";
+    display: block;
+    font-size: 18pt;
+    font-weight: bold;
+    color: #3A6B5C;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #3A6B5C;
+    padding-bottom: 8px;
+  }
+
+  #tab-wellness::after {
+    content: "Confidentiality & Disclaimer: This document is generated for personal self-awareness only and is not a clinical medical diagnosis. In crisis, call 14416 (Tele-MANAS) or 1800-599-0019 (Kiran).";
+    display: block;
+    font-size: 9pt;
+    color: #6b7280;
+    margin-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+  }
+}
